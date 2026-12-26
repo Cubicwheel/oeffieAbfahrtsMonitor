@@ -8,6 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.scene.control.TextField;
 
+import java.io.IOException;
 import java.util.Locale;
 
 import javafx.scene.control.TableView;
@@ -19,7 +20,7 @@ public class HelloController {
     private Label statusLabel;
 
     @FXML
-    private ListView<String> stationListView;
+    private ListView<Station> stationListView;
 
     @FXML
     private Label selectedStationLabel;
@@ -42,41 +43,27 @@ public class HelloController {
     @FXML
     private void initialize() {
         statusLabel.setText("Status: Just a test!");
-        //Beispiel zum Testen
-        ObservableList<String> stations = FXCollections.observableArrayList(
-                "Oberlaa",
-                "Neulaa",
-                "Alaudagasse",
-                "Altes Landgut",
-                "Troststraße",
-                "Reumannplatz",
-                "Keplerplatz",
-                "Hauptbahnhof (Südtiroler Platz–Hauptbahnhof)",
-                "Taubstummengasse",
-                "Karlsplatz (Umstieg zu U2, U4)", "Stephansplatz (Umstieg zu U3)",
-                "Schwedenplatz (Umstieg zu U4)",
-                "Nestroyplatz",
-                "Praterstern (Umstieg zu U2, S-Bahn)",
-                "Vorgartenstraße",
-                "Donauinsel",
-                "Kaisermühlen – Vienna International Centre",
-                "Alte Donau",
-                "Kagran",
-                "Kagraner Platz",
-                "Rennbahnweg",
-                "Aderklaaer Straße",
-                "Großfeldsiedlung",
-                "Leopoldau (Umstieg zu S-Bahn)"
-        );
+        //Stationen aus .csv Datei laden
+        ObservableList<Station> stations = FXCollections.observableArrayList();
+        try {
+            stations.addAll(StationLoader.loadStation());
+        }catch (IOException e){
+            statusLabel.setText("Fehler beim Laden der Stationen");
+        }
+
+        //Stationen alphabetisch sortieren
+        stations.sort((s1, s2) -> s1.getName().compareToIgnoreCase(s2.getName()));
+
+
         // Stationsliste bleibt beim filtern erhalten
-        FilteredList<String> filteredStation = new FilteredList<>(stations);
+        FilteredList<Station> filteredStation = new FilteredList<>(stations);
         stationListView.setItems(filteredStation);
 
         //Suche reagiert auf die Eingabe
         stationSearchField.textProperty().addListener((observable, oldText, newText) -> {
             String search = newText.trim().toLowerCase(Locale.ROOT);
 
-            filteredStation.setPredicate(station -> station.toLowerCase(Locale.ROOT).contains(search));
+            filteredStation.setPredicate(station -> station.getName().toLowerCase(Locale.ROOT).contains(search));
         });
 
         //gewählte Station wird in V-Box links angezeigt
