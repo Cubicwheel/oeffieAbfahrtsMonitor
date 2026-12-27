@@ -1,4 +1,4 @@
-module org.example.busuhrserver {
+module org.example.busuhrserver.serverComponent {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.net.http;
