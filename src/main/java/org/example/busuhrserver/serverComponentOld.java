@@ -12,17 +12,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class serverComponent {
+public class serverComponentOld {
     public static void main(String[] args) throws IOException, InterruptedException {
         //we should recieve these 3 values from a csv
         String diva = "60201510";
+        String diva2 = "60201468";
         String inputName = "N41";
         String inputTowards = "Schottentor U";
 
 
         HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://www.wienerlinien.at/ogd_realtime/monitor?diva="+diva+"&activateTrafficInfo=stoerungkurz&activateTrafficInfo=stoerunglang&activateTrafficInfo=aufzugsinfo"))
+                .uri(URI.create("http://www.wienerlinien.at/ogd_realtime/monitor?diva="+diva+"&diva="+diva2+"&activateTrafficInfo=stoerungkurz&activateTrafficInfo=stoerunglang&activateTrafficInfo=aufzugsinfo"))
                 .GET()
                 .header("Accept","application/json")
                 .header("Content-Type","application/json")
