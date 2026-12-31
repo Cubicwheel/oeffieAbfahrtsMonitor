@@ -16,9 +16,6 @@ public class WienerLinienApiConnection {
         List<String> divas = createDivaArrayList(lines);
         HttpRequest request = createRequest(divas);
         return sendRequest(request);
-
-
-
     }
     private static HttpResponse<String> sendRequest(HttpRequest request) throws IOException, InterruptedException {
         HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();

@@ -20,7 +20,11 @@ public class Server {
         List<OeffiGeneral> lines = new ArrayList<>();
         for (String line : Files.readAllLines(startupLinesPath)) {
             String[] parts = line.split(";");
-            lines.add(new OeffiGeneral(parts[0].strip(), parts[1].strip(), parts[2].strip()));
+            if (parts.length <= 2) {
+                lines.add(new OeffiGeneral(parts[0].strip()));
+            }else{
+                lines.add(new OeffiGeneral(parts[0].strip(), parts[1].strip(), parts[2].strip()));
+            }
         }
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleWithFixedDelay(() -> updateDepartures(lines),0 ,30, TimeUnit.SECONDS);

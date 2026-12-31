@@ -20,13 +20,15 @@ public class ResponseProcessor {
             for (JsonNode monitor : root.at("/data/monitors")){
                 for (JsonNode line : monitor.path("lines")){
                     i=0;
-                    if(line.path("name").asText().equals(oeffiGeneral.name) && line.path("towards").asText().equals(oeffiGeneral.towards)){
+                    if((oeffiGeneral.name == null || line.path("name").asText().equals(oeffiGeneral.name)) && oeffiGeneral.towards == null || line.path("towards").asText().equals(oeffiGeneral.towards)){
                         for(JsonNode depatureNo : line.at("/departures/departure")){
                             String timePlanned = depatureNo.at("/departureTime/timePlanned").asText();
                             int countdown = depatureNo.at("/departureTime/countdown").asInt(-1);
                             boolean wheelchairAccessible = depatureNo.at("/vehicle/barrierFree").asBoolean();
                             boolean trafficjam = depatureNo.at("/vehicle/trafficjam").asBoolean();
-                            oeffisSpecific.add(new OeffiSpecific(oeffiGeneral, timePlanned,countdown,wheelchairAccessible,trafficjam));
+                            String name = line.path("name").asText();
+                            String towards = line.path("towards").asText();
+                            oeffisSpecific.add(new OeffiSpecific(new OeffiGeneral(oeffiGeneral.diva,name,towards), timePlanned,countdown,wheelchairAccessible,trafficjam));
                             i++;
                             if (i>=3){
                                 break;
