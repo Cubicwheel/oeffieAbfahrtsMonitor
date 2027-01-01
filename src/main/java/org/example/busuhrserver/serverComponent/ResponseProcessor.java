@@ -20,7 +20,9 @@ public class ResponseProcessor {
             for (JsonNode monitor : root.at("/data/monitors")){
                 for (JsonNode line : monitor.path("lines")){
                     i=0;
-                    if((oeffiGeneral.name == null || line.path("name").asText().equals(oeffiGeneral.name)) && oeffiGeneral.towards == null || line.path("towards").asText().equals(oeffiGeneral.towards)){
+                    if (monitor.at("/locationStop/properties/name").asText().equals(oeffiGeneral.diva)
+                            && (oeffiGeneral.name == null || line.path("name").asText().equals(oeffiGeneral.name))
+                            && (oeffiGeneral.towards == null || line.path("towards").asText().equals(oeffiGeneral.towards))) {
                         for(JsonNode depatureNo : line.at("/departures/departure")){
                             String timePlanned = depatureNo.at("/departureTime/timePlanned").asText();
                             int countdown = depatureNo.at("/departureTime/countdown").asInt(-1);
