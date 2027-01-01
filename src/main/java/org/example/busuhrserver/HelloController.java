@@ -41,6 +41,13 @@ public class HelloController {
     private TableColumn<Departure, Integer> minutesColumn;
 
     @FXML
+    private TableColumn<Departure, Integer> secondMinutesColumn;
+
+    @FXML
+    private TableColumn<Departure, Integer> thirdMinutesColumn;
+
+
+    @FXML
     private void initialize() {
         statusLabel.setText("Status: Just a test!");
         //Stationen aus .csv Datei laden
@@ -78,11 +85,13 @@ public class HelloController {
         lineColumn.setCellValueFactory(new PropertyValueFactory<>("line"));
         directionColumn.setCellValueFactory(new PropertyValueFactory<>("direction"));
         minutesColumn.setCellValueFactory(new PropertyValueFactory<>("minutes"));
+        secondMinutesColumn.setCellValueFactory(new PropertyValueFactory<>("secondMinutes"));
+        thirdMinutesColumn.setCellValueFactory(new PropertyValueFactory<>("thirdMinutes"));
         //Dummydata
         departureTable.getItems().setAll(
-                new Departure("U1", "Leopldau", 5),
-                new Departure("U1", "Leopoldau", 12),
-                new Departure("17A", "Reumanplatz", 7)
+                new Departure("U1", "Leopldau", 5, 12, 19),
+                new Departure("17A", "Reumanplatz", 7, 12, 17),
+                new Departure("U1", "Oberlaa", 3, 10, 17)
         );
     }
 }
